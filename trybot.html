@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Guide - Emergency Medical Help</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #ecf0f1;
+            --text-dark: #4f5e6c;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(231, 76, 60, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emergency-btn {
+            background: #fff;
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        .emergency-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .search-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .category-btn {
+            padding: 15px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .category-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .category-btn.active {
+            background: var(--success-color);
+        }
+
+        .emergency-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .emergency-card {
+            background: rgba(22, 33, 62, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .emergency-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .emergency-card:hover::before {
+            animation: shimmer 0.5s ease;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .emergency-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .card-description {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: #c0392b;
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            counter-increment: step-counter;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--secondary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .important-note {
+            background: rgba(52, 152, 219, 0.2);
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .emergency-numbers {
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .number-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .number-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .number-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .number-card p {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .emergency-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 380px;
+    height: 600px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+    z-index: 3000;
+    animation: slideUp 0.3s ease;
+}
+
+.chat-widget.active {
+    display: flex;
+}
+
+.chat-header {
+    background: var(--success-color);
+    padding: 20px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.chat-close:hover {
+    transform: rotate(90deg);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-message {
+    padding: 12px 16px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-message.bot {
+    background: rgba(52, 152, 219, 0.2);
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.chat-message.user {
+    background: var(--success-color);
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-input-container {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.chat-input-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.1);
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.chat-input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.chat-input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.15);
+}
+
+.chat-send {
+    background: var(--success-color);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chat-send:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+}
+
+.quick-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.quick-question {
+    background: rgba(103, 126, 234, 0.3);
+    border: 1px solid rgba(103, 126, 234, 0.5);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-question:hover {
+    background: rgba(103, 126, 234, 0.5);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .chat-widget {
+        width: 100%;
+        height: 100%;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+    }
+    
+    .chat-header {
+        border-radius: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+    <h1>
+        <span>🏥</span>
+        First Aid Guide
+    </h1>
+    <div style="display: flex; gap: 10px;">
+        <button class="emergency-btn" onclick="showEmergencyNumbers()">
+            📞 Emergency Numbers
+        </button>
+        <button class="emergency-btn" style="background: var(--success-color); color: white;" onclick="toggleChat()">
+            💬 Ask AI
+        </button>
+    </div>
+</div>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search for first aid procedures..." onkeyup="searchEmergencies()">
+        </div>
+
+        <div class="categories">
+            <button class="category-btn" onclick="filterByCategory('all')">All</button>
+            <button class="category-btn" onclick="filterByCategory('breathing')">Breathing</button>
+            <button class="category-btn" onclick="filterByCategory('bleeding')">Bleeding</button>
+            <button class="category-btn" onclick="filterByCategory('burns')">Burns</button>
+            <button class="category-btn" onclick="filterByCategory('fractures')">Fractures</button>
+            <button class="category-btn" onclick="filterByCategory('cardiac')">Cardiac</button>
+            <button class="category-btn" onclick="filterByCategory('poisoning')">Poisoning</button>
+            <button class="category-btn" onclick="filterByCategory('ElectricShock')">ElectricShock</button>
+            <button class="category-btn" onclick="filterByCategory('Drowning')">Drowning</button>
+            <button class="category-btn" onclick="filterByCategory('Cold')">Cold</button>
+            <button class="category-btn" onclick="filterByCategory('injury')">Injury</button>
+        </div>
+
+        <div class="emergency-cards" id="emergencyCards">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalContent">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const emergencies = [
+            {
+                id: 1,
+                title: "CPR (Cardiac Arrest)",
+                icon: "❤️",
+                category: "cardiac",
+                description: "Life-saving technique for cardiac arrest",
+                steps: [
+                    "Ensure the scene is safe for you and the victim",
+                    "Check for responsiveness by tapping shoulders and shouting",
+                    "Call emergency services (911/112) immediately",
+                    "Place victim on firm, flat surface on their back",
+                    "Tilt head back, lift chin to open airway",
+                    "Place heel of one hand on center of chest, other hand on top",
+                    "Push hard and fast at least 2 inches deep",
+                    "Perform 30 compressions at 100-120 per minute",
+                    "Give 2 rescue breaths if trained",
+                    "Continue cycles of 30 compressions and 2 breaths until help arrives"
+                ],
+                warning: "Do not perform CPR on conscious person. If untrained, provide chest compressions only.",
+                note: "Remember: Push hard, push fast, don't stop!"
+            },
+            {
+                id: 2,
+                title: "Choking (Heimlich Maneuver)",
+                icon: "🤐",
+                category: "breathing",
+                description: "Help for someone who is choking",
+                steps: [
+                    "Ask 'Are you choking?' If they can't speak or cough, act immediately",
+                    "Stand behind the person",
+                    "Make a fist with one hand, place it just above navel",
+                    "Grasp fist with other hand",
+                    "Give quick, upward thrusts into the abdomen",
+                    "Repeat until object is expelled or person becomes unconscious",
+                    "If unconscious, begin CPR and check mouth for object before breaths"
+                ],
+                warning: "For infants under 1 year, use back blows and chest thrusts instead",
+                note: "Encourage coughing if the person can cough forcefully"
+            },
+            {
+                id: 3,
+                title: "Severe Bleeding",
+                icon: "🩸",
+                category: "bleeding",
+                description: "Control life-threatening bleeding",
+                steps: [
+                    "Ensure your safety - wear gloves if available",
+                    "Call emergency services immediately",
+                    "Apply direct pressure to wound with clean cloth",
+                    "Maintain continuous pressure for 10-15 minutes",
+                    "If blood soaks through, add more cloth without removing first layer",
+                    "Elevate the injured area above heart level if possible",
+                    "Apply a pressure bandage once bleeding slows",
+                    "If bleeding won't stop, apply tourniquet 2-3 inches above wound",
+                    "Note the time tourniquet was applied"
+                ],
+                warning: "Only use tourniquet for life-threatening limb bleeding that won't stop with direct pressure",
+                note: "Never remove objects embedded in wounds"
+            },
+            {
+                id: 4,
+                title: "Burns",
+                icon: "🔥",
+                category: "burns",
+                description: "Treatment for thermal, chemical, or electrical burns",
+                steps: [
+                    "Remove person from heat source",
+                    "Cool burn with cool (not ice cold) running water for 10-20 minutes",
+                    "Remove jewelry and tight clothing before swelling starts",
+                    "Cover burn with clean, non-stick bandage or cloth",
+                    "Give over-the-counter pain relief if needed",
+                    "For severe burns, call emergency services",
+                    "Do not apply ice, butter, or ointments",
+                    "Do not break blisters"
+                ],
+                warning: "For electrical burns or chemical burns, ensure source is removed/neutralized first",
+                note: "Seek medical attention for burns larger than 3 inches, or on face, hands, feet, joints"
+            },
+            {
+                id: 5,
+                title: "Fractures & Broken Bones",
+                icon: "🦴",
+                category: "fractures",
+                description: "Stabilize suspected fractures",
+                steps: [
+                    "Do not move the person unless necessary",
+                    "Call emergency services for serious fractures",
+                    "Immobilize the injured area",
+                    "Apply ice packs wrapped in cloth to reduce swelling",
+                    "Create a splint using rigid materials and padding",
+                    "Secure splint above and below the fracture",
+                    "Check circulation below the injury",
+                    "Treat for shock if necessary"
+                ],
+                warning: "Never try to realign the bone yourself",
+                note: "Signs include: severe pain, swelling, deformity, inability to move"
+            },
+            {
+                id: 6,
+                title: "Heart Attack",
+                icon: "💔",
+                category: "cardiac",
+                description: "Recognize and respond to heart attack",
+                steps: [
+                    "Call emergency services immediately",
+                    "Have person sit down and rest in comfortable position",
+                    "Give aspirin (325mg) if available and not allergic",
+                    "Loosen tight clothing",
+                    "Monitor breathing and consciousness",
+                    "If unconscious and not breathing, begin CPR",
+                    "Use AED if available"
+                ],
+                warning: "Symptoms: chest pain, shortness of breath, nausea, cold sweat, arm/jaw pain",
+                note: "Time is critical - call for help immediately even if uncertain"
+            },
+            {
+                id: 7,
+                title: "Stroke",
+                icon: "🧠",
+                category: "cardiac",
+                description: "Recognize F.A.S.T. signs of stroke",
+                steps: [
+                    "Use F.A.S.T. test: Face drooping, Arm weakness, Speech difficulty, Time to call 911",
+                    "Call emergency services immediately",
+                    "Note the time symptoms first appeared",
+                    "Keep person calm and comfortable",
+                    "Lay them down with head slightly elevated",
+                    "Loosen tight clothing",
+                    "Don't give food or water",
+                    "Monitor breathing and consciousness"
+                ],
+                warning: "Every minute counts - brain cells die rapidly during stroke",
+                note: "Even if symptoms improve, seek immediate medical attention"
+            },
+            {
+                id: 8,
+                title: "Allergic Reaction (Anaphylaxis)",
+                icon: "🐝",
+                category: "breathing",
+                description: "Severe allergic reaction treatment",
+                steps: [
+                    "Call emergency services immediately",
+                    "Help person use their epinephrine auto-injector if available",
+                    "Inject into outer thigh, hold for 10 seconds",
+                    "Have person lie down with legs elevated",
+                    "Loosen tight clothing",
+                    "Monitor breathing and pulse",
+                    "Be prepared to perform CPR if needed",
+                    "Give second dose after 5-15 minutes if no improvement"
+                ],
+                warning: "Signs: difficulty breathing, swelling of face/throat, rapid pulse, dizziness, rash",
+                note: "Always seek emergency care even if symptoms improve after epinephrine"
+            },
+            {
+                id: 9,
+                title: "Poisoning",
+                icon: "☠️",
+                category: "poisoning",
+                description: "Response to suspected poisoning",
+                steps: [
+                    "Call Poison Control (1-800-222-1222) or emergency services",
+                    "Try to identify the poison if safe to do so",
+                    "If conscious, give small sips of water unless instructed otherwise",
+                    "Do not induce vomiting unless directed by Poison Control",
+                    "If chemical on skin, remove clothing and rinse with water",
+                    "If inhaled poison, move to fresh air immediately",
+                    "Save container or sample of poison for medical personnel",
+                    "Monitor breathing and consciousness"
+                ],
+                warning: "Never give anything by mouth to unconscious person",
+                note: "Keep all potential poisons locked and out of reach of children"
+            },
+            {
+                id: 10,
+                title: "Seizures",
+                icon: "🩺",
+                category: "breathing",
+                description: "Help someone having a seizure",
+                steps: [
+                    "Keep calm and time the seizure",
+                    "Protect person from injury - move dangerous objects away",
+                    "Cushion their head",
+                    "Loosen tight clothing around neck",
+                    "Turn person on their side to keep airway clear",
+                    "Do NOT restrain or put anything in mouth",
+                    "Stay with them until fully conscious",
+                    "Call emergency services if seizure lasts >5 minutes"
+                ],
+                warning: "Call 911 if: first seizure, injured during seizure, difficulty breathing, seizure in water",
+                note: "Most seizures stop on their own within 2-3 minutes"
+            },
+            {
+                id: 11,
+                title: "Hypothermia",
+                icon: "🥶",
+                category: "Cold",
+                description: "Treatment for severe cold exposure",
+                steps: [
+                    "Move person to warm environment",
+                    "Call emergency services for severe cases",
+                    "Remove wet clothing gently",
+                    "Cover with blankets, focusing on trunk first",
+                    "Give warm beverages if conscious and able to swallow",
+                    "Do not give alcohol or caffeine",
+                    "Do not rub or massage extremities",
+                    "Apply warm compresses to neck, chest, and groin"
+                ],
+                warning: "Handle gently - rough movement can trigger cardiac arrest",
+                note: "Symptoms: shivering, confusion, slurred speech, drowsiness"
+            },
+            {
+                id: 12,
+                title: "Heat Stroke",
+                icon: "🌡️",
+                category: "breathing",
+                description: "Emergency response to heat stroke",
+                steps: [
+                    "Call emergency services immediately",
+                    "Move person to cool area",
+                    "Remove excess clothing",
+                    "Cool rapidly using whatever methods available",
+                    "Immerse in cool water if possible",
+                    "Apply ice packs to neck, armpits, and groin",
+                    "Fan while misting with cool water",
+                    "Monitor body temperature",
+                    "Do not give fluids if unconscious"
+                ],
+                warning: "Heat stroke is life-threatening - core temp above 104°F (40°C)",
+                note: "Different from heat exhaustion - confusion, no sweating, hot dry skin"
+            },
+            {
+                id: 13,
+                title: "Electric Shock",
+                icon: "⚡",
+                category: "ElectricShock",
+                description: "When the body comes into contact with electricity",
+                steps: [
+                    "Turn off the power or use a dry, non-conductive object to separate the person from electricity.",
+                    "Call emergency services immediately",
+                    "If the person is not breathing or has no pulse, begin CPR immediately.",
+                    "Cool burns with lukewarm water and cover with a clean cloth.",
+                    "Lay the person flat, raise legs slightly, and keep them warm.",
+                    "Keep checking breathing and pulse until help arrives."
+                ],
+                warning: "Never touch a person in contact with electricity and avoid using wet or metal objects to rescue them.",
+                note: "Even if the victim seems fine, medical evaluation is necessary as internal injuries may occur."
+            },
+            {
+            id: 14,
+            title: "Head Injury",
+            icon: "💀",
+            category: "bleeding",
+            description: "Injury to the head due to falls, accidents, or blows.",
+            steps: [
+                "Keep the person still and calm.",
+                "Apply gentle pressure to stop any bleeding.",
+                "Do not move the person if neck or spinal injury is suspected.",
+                "Check breathing and pulse regularly.",
+                "Monitor for vomiting, drowsiness, or confusion.",
+                "Loosen tight clothing around the neck or chest.",
+                "Call emergency services immediately.",
+                "Keep the person warm with a blanket.",
+                "Reassure them and avoid giving food or drink."
+            ],
+            warning: "Avoid moving the person if neck or spinal injury is suspected.",
+            note: "Even mild head injuries may cause internal damage; seek medical evaluation."
+        },
+    {
+        id: 15,
+        title: "Drowning",
+        icon: "🌊",
+        category: "Drowning",
+        description: "When a person inhales water, leading to breathing difficulty or unconsciousness.",
+        steps: [
+            "Remove the person safely from water.",
+            "Ensure your own safety before rescue.",
+            "Check breathing and pulse immediately.",
+            "Call emergency services.",
+            "Begin CPR if the person is not breathing.",
+            "Keep the person warm with dry clothing or blankets.",
+            "Place the person on their side if breathing but unconscious.",
+            "Loosen tight clothing to aid breathing.",
+            "Monitor continuously until help arrives."
+        ],
+        warning: "Do not enter unsafe water yourself; ensure your own safety first.",
+        note: "Even if the person seems fine, delayed complications can occur; get medical help."
+    },
+    {
+        id: 16,
+        title: "Snake Bite",
+        icon: "🐍",
+        category: "poisoning",
+        description: "Bite from a venomous or non-venomous snake.",
+        steps: [
+            "Keep the person calm and still.",
+            "Move them away from the snake.",
+            "Do not cut or suck the wound.",
+            "Remove tight clothing or jewelry near the bite.",
+            "Apply a loose bandage above the bite if instructed.",
+            "Keep the bitten limb immobilized and lower than heart level.",
+            "Call emergency services immediately.",
+            "Monitor breathing and heart rate.",
+            "Do not give alcohol, food, or stimulants."
+        ],
+        warning: "Do not try to capture or kill the snake.",
+        note: "Time is critical; antivenom may be required."
+    },
+    {
+        id: 17,
+        title: "Animal or Insect Bite",
+        icon: "🦟",
+        category: "poisoning",
+        description: "Bites or stings from animals or insects causing injury or allergic reaction.",
+        steps: [
+            "Wash the bite area with soap and water.",
+            "Apply ice or cold pack to reduce swelling.",
+            "Remove any jewelry or tight clothing near the bite.",
+            "Elevate the affected limb if possible.",
+            "Monitor for signs of allergic reaction (swelling, difficulty breathing).",
+            "Call medical help if severe reaction occurs.",
+            "Keep the person calm and still.",
+            "Cover the wound with a clean dressing.",
+            "Avoid scratching or rubbing the bite."
+        ],
+        warning: "Allergic reactions can be life-threatening; seek help immediately if swelling or difficulty breathing occurs.",
+        note: "Even minor bites may get infected; medical evaluation is recommended."
+    },
+    {
+        id: 18,
+        title: "Shock (Circulatory Collapse)",
+        icon: "💓",
+        category: "breathing",
+        description: "A life-threatening condition where blood circulation is insufficient for organs.",
+        steps: [
+            "Lay the person flat on their back.",
+            "Raise legs slightly if no injury prevents it.",
+            "Keep the person warm with a blanket.",
+            "Loosen tight clothing around neck and waist.",
+            "Do not give food or drink.",
+            "Monitor breathing and pulse regularly.",
+            "Call emergency services immediately.",
+            "Reassure the person to reduce anxiety.",
+            "Avoid sudden movements; handle gently."
+        ],
+        warning: "Shock can be fatal; immediate medical attention is required.",
+        note: "Internal injuries may be present even if external signs are minor."
+    },
+    {
+        id: 19,
+        title: "Asthma Attack",
+        icon: "🌬️",
+        category: "breathing",
+        description: "Sudden narrowing of airways causing breathing difficulty.",
+        steps: [
+            "Help the person sit upright and stay calm.",
+            "Encourage slow, steady breathing.",
+            "Use their inhaler (reliever) if available.",
+            "Loosen tight clothing around the chest and neck.",
+            "Call emergency services if symptoms do not improve.",
+            "Monitor breathing and alertness.",
+            "Avoid exposure to triggers (smoke, dust, strong smells).",
+            "Assist in using a spacer if prescribed.",
+            "Reassure the person continuously."
+        ],
+        warning: "Do not leave the person alone during an attack.",
+        note: "Severe attacks can be life-threatening; immediate help may be needed."
+    },
+    {
+        id: 20,
+        title: "Frostbite",
+        icon: "❄️",
+        category: "Cold",
+        description: "Freezing of skin and underlying tissues due to extreme cold.",
+        steps: [
+            "Move the person to a warm place.",
+            "Remove wet clothing and jewelry.",
+            "Warm the affected area slowly using lukewarm water or body heat.",
+            "Do not rub or massage the area.",
+            "Cover with a clean, dry cloth or bandage.",
+            "Elevate affected limbs if possible.",
+            "Call medical services for severe frostbite.",
+            "Keep the person warm with blankets.",
+            "Encourage them to stay calm and avoid walking on frostbitten feet."
+        ],
+        warning: "Do not use direct heat or hot water to warm the area.",
+        note: "Even minor frostbite can cause permanent tissue damage; get medical evaluation."
+    },
+    {
+        id: 21,
+        title: "Eye Injury",
+        icon: "👁️",
+        category: "injury",
+        description: "Injury to the eye from foreign objects, chemicals, or trauma.",
+        steps: [
+            "Do not rub or touch the eye.",
+            "Rinse gently with clean water if a foreign object is present.",
+            "Blink several times to try to remove small particles.",
+            "Cover with a clean cloth or eye shield.",
+            "Call professional medical help immediately.",
+            "Avoid applying pressure to the injured eye.",
+            "Remove contact lenses if possible.",
+            "Keep the person calm and seated upright.",
+            "Monitor for changes in vision or pain."
+        ],
+        warning: "Eye injuries can lead to permanent vision loss; always get medical attention.",
+        note: "Do not attempt to remove deeply embedded objects yourself."
+    },
+    {
+    id: 22,
+    title: "Cuts and Scrapes (Lacerations & Abrasions)",
+    icon: "🩹",
+    category: "injury",
+    description: "Injury where the skin is cut, torn, or scraped, often causing bleeding.",
+    steps: [
+        "Wash your hands before touching the wound.",
+        "Gently clean the wound with clean water to remove dirt or debris.",
+        "Stop bleeding by applying gentle pressure with a clean cloth or bandage.",
+        "Apply antiseptic or antibiotic ointment if available.",
+        "Cover the wound with a sterile dressing or bandage.",
+        "Change the dressing daily or whenever it becomes wet or dirty.",
+        "Keep the wound clean and dry.",
+        "Seek medical attention if bleeding doesn’t stop or if the wound is deep."
+    ],
+    warning: "Deep or dirty wounds may need stitches or a tetanus shot.",
+    note: "Avoid using strong antiseptics directly on open wounds as they can delay healing."
+},
+{
+    id: 23,
+    title: "Sprains and Strains",
+    icon: "🦶",
+    category: "injury",
+    description: "Injury to ligaments (sprain) or muscles/tendons (strain) caused by overstretching or twisting.",
+    steps: [
+        "Follow the R.I.C.E. method – Rest, Ice, Compression, and Elevation.",
+        "Rest the affected limb and avoid putting weight on it.",
+        "Apply an ice pack for 15–20 minutes every 2–3 hours.",
+        "Wrap with an elastic bandage to reduce swelling (not too tight).",
+        "Elevate the injured area above heart level if possible.",
+        "Take over-the-counter pain relief if necessary.",
+        "Avoid heat or massage in the first 48 hours.",
+        "Seek medical attention if swelling or pain is severe or if you suspect a fracture."
+    ],
+    warning: "Severe sprains may require medical imaging to rule out fractures.",
+    note: "Do not force movement or walk on a painful joint too soon."
+},
+{
+    id: 24,
+    title: "Nosebleeds (Epistaxis)",
+    icon: "👃",
+    category: "injury",
+    description: "Bleeding from the nose caused by dry air, injury, or irritation of nasal passages.",
+    steps: [
+        "Sit upright and lean slightly forward (do not tilt the head back).",
+        "Pinch the soft part of the nose below the bridge for about 10 minutes.",
+        "Breathe through the mouth while pinching the nose.",
+        "Apply a cold compress to the nose and cheeks.",
+        "Avoid talking, swallowing, coughing, or spitting during the bleed.",
+        "After bleeding stops, rest and avoid blowing the nose for several hours.",
+        "If bleeding continues beyond 20 minutes, seek medical help.",
+        "For frequent nosebleeds, consult a healthcare provider."
+    ],
+    warning: "Do not tilt the head back — it can cause blood to flow into the throat and lead to choking or vomiting.",
+    note: "Persistent or heavy nosebleeds may indicate an underlying condition."
+},
+{
+    id: 25,
+    title: "Bites and Stings",
+    icon: "🐍",
+    category: "injury",
+    description: "Injury caused by animal bites, insect stings, or venomous creatures.",
+    steps: [
+        "If bitten by an animal, wash the wound with soap and running water for several minutes.",
+        "Apply antiseptic and cover with a clean bandage.",
+        "For insect stings, remove the stinger if visible (scrape gently, do not squeeze).",
+        "Apply a cold pack to reduce pain and swelling.",
+        "Keep the affected area elevated if swelling occurs.",
+        "Avoid scratching the area to prevent infection.",
+        "Seek medical attention for severe allergic reactions, venomous bites, or deep wounds.",
+        "Monitor for signs of infection like redness, pus, or fever."
+    ],
+    warning: "In case of snake or venomous bites, keep the person still and seek emergency medical care immediately.",
+    note: "Do not try to suck out venom or apply a tight tourniquet."
+},
+{
+    id: 26,
+    title: "Spinal Injury",
+    icon: "🦴",
+    category: "injury",
+    description: "Injury to the spine that can affect movement or sensation.",
+    steps: [
+        "Keep the person absolutely still.",
+        "Call emergency services immediately.",
+        "Support the head and neck in the position found.",
+        "Do not move the person unless there is immediate danger.",
+        "If vomiting occurs, roll the whole body as one unit (log roll).",
+        "Check breathing and pulse regularly.",
+        "Cover with a blanket to maintain warmth.",
+        "Reassure the person and prevent unnecessary movement."
+    ],
+    warning: "Moving a spinal injury can cause permanent paralysis.",
+    note: "Always assume spinal injury in falls, car accidents, or head trauma."
+},
+{
+    id: 27,
+    title: "Tooth Injury",
+    icon: "🦷",
+    category: "injury",
+    description: "Broken or knocked-out tooth due to impact or accident.",
+    steps: [
+        "If tooth is knocked out, pick it up by the crown (not the root).",
+        "Rinse gently with clean water if dirty.",
+        "Place tooth in milk, saline, or under the person’s tongue.",
+        "Call a dentist immediately.",
+        "If tooth is chipped, rinse mouth and apply cold compress.",
+        "Control any bleeding with gauze.",
+        "Avoid touching or scrubbing the root surface."
+    ],
+    warning: "Do not try to reinsert a baby tooth.",
+    note: "Getting dental help within 30 minutes gives best chance of saving the tooth."
+},
+{
+    id: 28,
+    title: "Ear Bleeding",
+    icon: "👂",
+    category: "injury",
+    description: "Bleeding or discharge from ear due to trauma or infection.",
+    steps: [
+        "Do not insert anything into the ear canal.",
+        "Sit the person upright to allow drainage.",
+        "Apply light pressure around the ear if external wound is present.",
+        "Call emergency services if bleeding follows a head injury.",
+        "Keep the ear dry and clean.",
+        "Do not block the ear with cotton or tissue.",
+        "Reassure and monitor for dizziness or confusion."
+    ],
+    warning: "Bleeding after head injury may indicate skull fracture.",
+    note: "Seek immediate medical care for any ear bleeding or clear fluid discharge."
+},
+{
+    id: 29,
+    title: "Sunburn",
+    icon: "☀️",
+    category: "environmental",
+    description: "Skin damage caused by overexposure to sunlight.",
+    steps: [
+        "Move out of direct sunlight immediately.",
+        "Cool the skin with cool water or compresses.",
+        "Apply soothing lotion or aloe vera gel.",
+        "Drink plenty of fluids.",
+        "Avoid tight clothing on burned areas.",
+        "Do not pop blisters.",
+        "Seek medical help for severe or blistering burns."
+    ],
+    warning: "Severe sunburn can cause dehydration and heat exhaustion.",
+    note: "Use sunscreen and protective clothing to prevent recurrence."
+},
+{
+    id: 30,
+    title: "Hypoglycemia (Low Blood Sugar)",
+    icon: "🍬",
+    category: "medical",
+    description: "Low blood sugar, common in diabetics or due to skipped meals.",
+    steps: [
+        "If conscious, give sugary food or drink (juice, glucose tablets, candy).",
+        "Have them rest and recheck symptoms after 10 minutes.",
+        "If no improvement, give more sugar or carbohydrate food.",
+        "If unconscious, do not give food or drink.",
+        "Call emergency services immediately.",
+        "If trained, administer glucagon injection if available."
+    ],
+    warning: "Do not give food to an unconscious person.",
+    note: "Early treatment prevents seizures or unconsciousness."
+},
+{
+    id: 31,
+    title: "Hyperglycemia (High Blood Sugar)",
+    icon: "🩸",
+    category: "medical",
+    description: "High blood sugar due to insulin shortage or missed dose.",
+    steps: [
+        "Check blood sugar if possible.",
+        "Encourage water intake if the person is conscious.",
+        "Do not give sugary food or drink.",
+        "Monitor breathing and consciousness.",
+        "Call emergency services if drowsy, confused, or vomiting.",
+        "Prepare for possible diabetic ketoacidosis (DKA)."
+    ],
+    warning: "Untreated high sugar levels can lead to coma.",
+    note: "Seek medical attention immediately if symptoms worsen."
+},
+{
+    id: 32,
+    title: "Food Poisoning",
+    icon: "🍲",
+    category: "poisoning",
+    description: "Illness caused by contaminated food or drink.",
+    steps: [
+        "Keep the person hydrated with water or oral rehydration solution.",
+        "Allow rest and avoid solid food until vomiting stops.",
+        "Avoid anti-vomiting medications unless prescribed.",
+        "Call a doctor if severe dehydration, blood in stool, or fever occurs.",
+        "Maintain hygiene and handwashing."
+    ],
+    warning: "Severe dehydration can be life-threatening, especially in children and elderly.",
+    note: "Avoid dairy and greasy foods until fully recovered."
+},
+{
+    id: 33,
+    title: "Panic Attack",
+    icon: "😰",
+    category: "medical",
+    description: "Sudden episode of intense fear or anxiety.",
+    steps: [
+        "Stay calm and speak reassuringly.",
+        "Encourage slow, deep breathing.",
+        "Move the person to a quiet, safe environment.",
+        "Loosen tight clothing.",
+        "Stay with them until symptoms ease.",
+        "Encourage focusing on breathing or a calming object.",
+        "Seek medical help if symptoms persist or worsen."
+    ],
+    warning: "Do not leave the person alone during an attack.",
+    note: "Reassurance and calm breathing usually help resolve mild attacks."
+},
+{
+    id: 34,
+    title: "Fainting (Syncope)",
+    icon: "🪫",
+    category: "medical",
+    description: "Temporary loss of consciousness due to low blood flow to the brain.",
+    steps: [
+        "Lay the person flat and elevate their legs.",
+        "Loosen tight clothing.",
+        "Check breathing and pulse.",
+        "If not breathing, begin CPR.",
+        "Keep person lying down until fully alert.",
+        "Offer water once conscious.",
+        "Seek medical help if fainting occurs repeatedly."
+    ],
+    warning: "If fainting follows chest pain or injury, treat as emergency.",
+    note: "Do not splash water or slap the face."
+},
+{
+    id: 35,
+    title: "Chemical Burn",
+    icon: "🧪",
+    category: "burns",
+    description: "Skin or eye damage caused by corrosive chemicals.",
+    steps: [
+        "Wear gloves and ensure your safety first.",
+        "Remove contaminated clothing immediately.",
+        "Flush the affected area with cool running water for at least 20 minutes.",
+        "Do not apply creams or ointments.",
+        "Cover with a sterile, dry dressing.",
+        "Seek emergency medical help."
+    ],
+    warning: "Do not attempt to neutralize the chemical with another chemical.",
+    note: "Prolonged flushing is the most effective first aid."
+},
+{
+    id: 36,
+    title: "Nail Injury",
+    icon: "💅",
+    category: "injury",
+    description: "Crushed, torn, or detached nail from trauma.",
+    steps: [
+        "Clean area with mild soap and water.",
+        "Apply cold compress to reduce pain and swelling.",
+        "Cover with a sterile non-stick dressing.",
+        "Do not remove partially attached nails.",
+        "Seek medical care for deep injuries or heavy bleeding."
+    ],
+    warning: "Avoid pulling or trimming damaged nail yourself.",
+    note: "Watch for signs of infection such as redness or pus."
+},
+{
+    id: 37,
+    title: "Crush Injury",
+    icon: "💪",
+    category: "injury",
+    description: "Body part trapped or crushed under heavy object.",
+    steps: [
+        "Call emergency services immediately.",
+        "Do not remove crushing object unless absolutely necessary.",
+        "Control bleeding with pressure if safe to do so.",
+        "Monitor breathing and pulse.",
+        "Keep the person warm and calm.",
+        "If trapped for long, removing pressure suddenly may cause shock—wait for help."
+    ],
+    warning: "Crush syndrome can cause kidney failure or cardiac arrest.",
+    note: "Professional medical treatment is essential."
+},
+{
+    id: 38,
+    title: "Foreign Object in Nose",
+    icon: "👃",
+    category: "injury",
+    description: "Small object stuck inside nostril, common in children.",
+    steps: [
+        "Do not push the object deeper.",
+        "Encourage gentle blowing through the nose.",
+        "Close the unaffected nostril and blow gently.",
+        "Do not use tools or fingers to remove it.",
+        "Seek medical help if object remains stuck."
+    ],
+    warning: "Avoid using cotton swabs or tweezers.",
+    note: "Calmly reassure the child to prevent panic."
+},
+{
+    id: 39,
+    title: "Foreign Object in Ear",
+    icon: "👂",
+    category: "injury",
+    description: "Object or insect lodged in ear canal.",
+    steps: [
+        "Do not insert anything into the ear.",
+        "Tilt head to affected side and gently shake.",
+        "If insect, pour a few drops of mineral or baby oil to float it out.",
+        "Seek medical help for removal."
+    ],
+    warning: "Avoid using tweezers or cotton swabs.",
+    note: "Improper removal may damage the eardrum."
+},
+{
+    id: 40,
+    title: "Jaw Injury",
+    icon: "🦷",
+    category: "injury",
+    description: "Fracture or dislocation of jaw due to trauma.",
+    steps: [
+        "Keep mouth closed if possible.",
+        "Apply cold compress to reduce pain and swelling.",
+        "Support jaw with bandage tied over head.",
+        "Do not move the jaw excessively.",
+        "Seek immediate medical help."
+    ],
+    warning: "Do not try to realign the jaw yourself.",
+    note: "Difficulty breathing or talking requires urgent attention."
+},
+{
+    id: 41,
+    title: "Abdominal Injury",
+    icon: "🫃",
+    category: "injury",
+    description: "Injury to abdomen due to blunt or penetrating trauma.",
+    steps: [
+        "Call emergency services immediately.",
+        "Do not push in protruding organs—cover with moist sterile dressing.",
+        "Lay the person flat with knees slightly bent.",
+        "Do not give food or water.",
+        "Monitor for shock and breathing.",
+        "Keep the person still and calm."
+    ],
+    warning: "Internal bleeding may be present even if no external wound is visible.",
+    note: "Prompt medical attention is critical."
+},
+{
+    id: 42,
+    title: "Vomiting",
+    icon: "🤢",
+    category: "medical",
+    description: "Expulsion of stomach contents due to illness or poisoning.",
+    steps: [
+        "Sit or lie the person on their side to prevent choking.",
+        "Give small sips of water after vomiting stops.",
+        "Avoid solid food until feeling better.",
+        "Monitor for dehydration.",
+        "Seek medical help if vomiting persists or contains blood."
+    ],
+    warning: "Do not give medicines immediately after vomiting.",
+    note: "Persistent vomiting needs medical evaluation."
+},
+{
+    id: 43,
+    title: "Diarrhea",
+    icon: "🚽",
+    category: "medical",
+    description: "Frequent loose stools leading to dehydration.",
+    steps: [
+        "Encourage oral rehydration solution (ORS).",
+        "Avoid solid food until improvement.",
+        "Keep person hydrated with water and clear fluids.",
+        "Maintain hygiene and handwashing.",
+        "Seek medical help if blood or mucus appears in stool."
+    ],
+    warning: "Dehydration can develop quickly, especially in children.",
+    note: "Avoid dairy and fatty foods until recovery."
+},
+{
+    id: 44,
+    title: "Chest Pain (Non-Cardiac)",
+    icon: "😖",
+    category: "medical",
+    description: "Chest pain due to anxiety, strain, or mild respiratory issues.",
+    steps: [
+        "Help the person rest and stay calm.",
+        "Encourage slow breathing.",
+        "Loosen tight clothing.",
+        "Call medical help if pain persists more than a few minutes.",
+        "Do not assume it’s minor — treat as potential emergency."
+    ],
+    warning: "Always rule out heart-related causes first.",
+    note: "If in doubt, treat as a possible heart attack."
+},
+{
+    id: 45,
+    title: "Back Pain or Strain",
+    icon: "💆",
+    category: "injury",
+    description: "Muscle strain or sprain of the back due to overexertion.",
+    steps: [
+        "Help the person rest in a comfortable position.",
+        "Apply cold compress for 15 minutes several times a day.",
+        "Avoid heavy lifting or twisting.",
+        "Use gentle stretching after initial pain subsides.",
+        "Seek medical help if pain radiates to legs or persists."
+    ],
+    warning: "Do not massage if there’s swelling or severe pain.",
+    note: "Persistent pain may indicate spinal or disc injury."
+},
+{
+    id: 46,
+    title: "Hand or Finger Cut",
+    icon: "✋",
+    category: "injury",
+    description: "Minor to moderate bleeding injury on hand or fingers.",
+    steps: [
+        "Clean the wound with clean water.",
+        "Apply antiseptic and bandage gently.",
+        "Elevate the hand to stop bleeding.",
+        "Apply ice pack to reduce swelling.",
+        "Seek medical help if deep or bleeding heavily."
+    ],
+    warning: "Avoid removing embedded glass or sharp objects.",
+    note: "Keep bandage clean and dry."
+},
+{
+    id: 47,
+    title: "Eye Irritation (Non-Injury)",
+    icon: "👀",
+    category: "injury",
+    description: "Discomfort from dust, smoke, or mild allergy.",
+    steps: [
+        "Rinse eyes gently with clean water or saline.",
+        "Avoid rubbing the eyes.",
+        "Use artificial tears if available.",
+        "Seek help if redness or pain persists."
+    ],
+    warning: "Persistent irritation may indicate infection.",
+    note: "Avoid touching or sharing eye drops."
+},
+{
+    id: 48,
+    title: "Puncture Wound",
+    icon: "🧷",
+    category: "injury",
+    description: "Deep wound caused by sharp object like nail or pin.",
+    steps: [
+        "Clean wound gently with running water.",
+        "Do not remove deeply embedded objects.",
+        "Cover with sterile dressing.",
+        "Seek medical help for tetanus shot.",
+        "Monitor for signs of infection."
+    ],
+    warning: "High risk of infection and tetanus.",
+    note: "Do not apply ointment inside deep wounds."
+},
+{
+    id: 49,
+    title: "Blister",
+    icon: "🫧",
+    category: "injury",
+    description: "Small fluid-filled bubble on skin due to friction or burns.",
+    steps: [
+        "Do not pop the blister.",
+        "Wash area with mild soap and water.",
+        "Cover with loose bandage or gauze.",
+        "Apply ice pack for pain relief.",
+        "Seek medical help if large or infected."
+    ],
+    warning: "Avoid puncturing; it increases infection risk.",
+    note: "Keep area dry and protected."
+},
+{
+    id: 50,
+    title: "Nail Puncture (Foot)",
+    icon: "🦶",
+    category: "injury",
+    description: "Deep puncture wound often caused by stepping on a nail.",
+    steps: [
+        "Clean area with soap and running water.",
+        "Stop bleeding with gentle pressure.",
+        "Apply antiseptic and bandage.",
+        "Seek medical care for tetanus booster.",
+        "Keep wound elevated and dry."
+    ],
+    warning: "High infection and tetanus risk; medical attention required.",
+    note: "Do not apply ointments that seal in bacteria."
+},
+{
+    id: 51,
+    title: "Nose Injury",
+    icon: "👃",
+    category: "injury",
+    description: "Injury to the nose due to impact or accident, often causing bleeding or swelling.",
+    steps: [
+        "Have the person sit upright and lean forward slightly.",
+        "Apply gentle pressure to the soft part of the nose for 10 minutes.",
+        "Apply a cold compress to reduce swelling.",
+        "Do not tilt the head back.",
+        "Avoid blowing or picking the nose.",
+        "Seek medical help if bleeding lasts longer than 20 minutes or nose appears deformed."
+    ],
+    warning: "Tilting the head back can cause blood to enter the throat and lead to choking.",
+    note: "Persistent bleeding or deformity needs professional attention."
+},
+{
+    id: 52,
+    title: "Chest Wound (Penetrating)",
+    icon: "🏥",
+    category: "injury",
+    description: "A serious wound to the chest that may affect breathing or cause lung collapse.",
+    steps: [
+        "Call emergency services immediately.",
+        "Do not remove the object if it’s still embedded.",
+        "Cover open wounds with clean cloth or sterile dressing taped on three sides (to allow air escape).",
+        "Monitor breathing and pulse.",
+        "Keep the person still and calm.",
+        "If possible, sit them in a half-sitting position to ease breathing."
+    ],
+    warning: "Removing an object or improper sealing can worsen the injury.",
+    note: "This is a medical emergency—get professional help fast."
+},
+{
+    id: 53,
+    title: "Dehydration",
+    icon: "💧",
+    category: "medical",
+    description: "Loss of fluids and electrolytes from the body due to heat, illness, or lack of water.",
+    steps: [
+        "Move the person to a cool place.",
+        "Give small sips of water or oral rehydration solution (ORS).",
+        "Avoid caffeine or alcohol.",
+        "Loosen tight clothing.",
+        "If unconscious or unable to drink, seek medical help immediately."
+    ],
+    warning: "Severe dehydration can cause shock or kidney failure.",
+    note: "Frequent, small sips of fluids are safer than large gulps."
+},
+{
+    id: 54,
+    title: "Heat Exhaustion",
+    icon: "🌡️",
+    category: "environmental",
+    description: "Condition caused by loss of water and salt through sweating in hot environments.",
+    steps: [
+        "Move to a cool, shaded area.",
+        "Loosen clothing and apply cool wet cloths.",
+        "Offer sips of water or electrolyte solution.",
+        "Lay the person down with legs slightly raised.",
+        "Seek medical help if vomiting or confusion occurs."
+    ],
+    warning: "Can progress to heatstroke if untreated.",
+    note: "Rehydration and rest are key to recovery."
+},
+{
+    id: 55,
+    title: "Carbon Monoxide Poisoning",
+    icon: "☠️",
+    category: "poisoning",
+    description: "Inhalation of carbon monoxide gas, leading to oxygen deprivation.",
+    steps: [
+        "Move the person to fresh air immediately.",
+        "Do not enter the area unless it’s safe.",
+        "Loosen tight clothing.",
+        "Check breathing and pulse.",
+        "Perform CPR if necessary.",
+        "Call emergency services immediately."
+    ],
+    warning: "Never re-enter a confined space without protection.",
+    note: "CO poisoning has no odor—install CO detectors at home."
+},
+{
+    id: 56,
+    title: "Electrical Burn",
+    icon: "⚡",
+    category: "ElectricShock",
+    description: "Injury caused by contact with electrical current.",
+    steps: [
+        "Turn off the power before touching the person.",
+        "Check for breathing and pulse.",
+        "Call emergency services immediately.",
+        "Cover entry and exit wounds with sterile dressing.",
+        "Do not cool large burns with water.",
+        "Monitor for cardiac arrest and prepare for CPR."
+    ],
+    warning: "Electric burns may cause hidden internal damage.",
+    note: "Always seek hospital evaluation after electrical contact."
+},
+{
+    id: 57,
+    title: "Smoke Inhalation",
+    icon: "💨",
+    category: "breathing",
+    description: "Breathing in smoke or toxic gases during a fire.",
+    steps: [
+        "Move the person to fresh air immediately.",
+        "Check breathing and pulse.",
+        "Loosen tight clothing.",
+        "If not breathing, start CPR.",
+        "Call emergency services.",
+        "Keep the person sitting upright if possible."
+    ],
+    warning: "Smoke inhalation can cause delayed airway swelling.",
+    note: "Medical evaluation is needed even if symptoms seem mild."
+},
+{
+    id: 58,
+    title: "Dog Bite",
+    icon: "🐕",
+    category: "bites",
+    description: "Bite from dog causing puncture or tearing of skin.",
+    steps: [
+        "Wash wound thoroughly with soap and water for at least 5 minutes.",
+        "Control bleeding with pressure.",
+        "Apply antiseptic and cover with clean dressing.",
+        "Seek medical help for rabies and tetanus shots.",
+        "Monitor for signs of infection."
+    ],
+    warning: "Dog bites carry risk of rabies and severe infection.",
+    note: "Report the incident to local health authorities if needed."
+},
+{
+    id: 59,
+    title: "Jellyfish Sting",
+    icon: "🌊",
+    category: "bites",
+    description: "Painful sting from jellyfish tentacles in seawater.",
+    steps: [
+        "Rinse the area with seawater (not fresh water).",
+        "Remove tentacles with tweezers or gloved hands.",
+        "Soak in hot water (not scalding) for 20 minutes.",
+        "Apply vinegar if available for certain species.",
+        "Seek medical help if severe pain or allergic reaction occurs."
+    ],
+    warning: "Do not rub or rinse with freshwater—it can activate venom.",
+    note: "Different jellyfish species require specific treatment—seek local advice."
+},
+{
+    id: 60,
+    title: "Scald Burn",
+    icon: "♨️",
+    category: "burns",
+    description: "Burn caused by hot liquid or steam.",
+    steps: [
+        "Cool the burn under cool running water for 20 minutes.",
+        "Remove any jewelry or tight items near the burn area.",
+        "Do not apply ice or creams.",
+        "Cover with clean, non-stick dressing.",
+        "Seek medical help for large or blistered burns."
+    ],
+    warning: "Do not pop blisters or apply toothpaste.",
+    note: "Immediate cooling reduces pain and tissue damage."
+}
+
+]
+;
+let currentCategory = 'all';
+window.onload = () => displayEmergencies(emergencies);
+function displayEmergencies(list) {
+    const container = document.getElementById('emergencyCards');
+    container.innerHTML = '';
+    list.forEach((e, i) => {
+        const card = document.createElement('div');
+        card.className = 'emergency-card';
+        card.style.animationDelay = `${i * 0.05}s`;
+        card.onclick = () => showDetails(e);
+        card.innerHTML = `
+            <div class="card-icon">${e.icon}</div>
+            <h3 class="card-title">${e.title}</h3>
+            <p class="card-description">${e.description}</p>`;
+        container.appendChild(card);
+    });
+}
+
+function filterByCategory(cat) {
+    currentCategory = cat;
+    const buttons = document.querySelectorAll('.category-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    displayEmergencies(cat === 'all' ? emergencies : emergencies.filter(e => e.category === cat));
+}
+
+function searchEmergencies() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const f = emergencies.filter(e =>
+        e.title.toLowerCase().includes(q) ||
+        e.description.toLowerCase().includes(q) ||
+        e.category.toLowerCase().includes(q)
+    );
+    displayEmergencies(f);
+}
+
+// ===================== MODAL =====================
+function showDetails(e) {
+    closeChat();
+    const modal = document.getElementById('modal');
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `
+        <h2>${e.icon} ${e.title}</h2>
+        <p style="margin-bottom:20px;color:rgba(255,255,255,0.85);">${e.description}</p>
+        <h3 style="color:var(--secondary-color);margin-bottom:15px;">🩺 Steps:</h3>
+        <ol class="steps">${e.steps.map(s=>`<li class="step">${s}</li>`).join('')}</ol>
+        ${e.warning?`<div class="warning"><strong>⚠️ Warning:</strong> ${e.warning}</div>`:''}
+        ${e.note?`<div class="important-note"><strong>📝 Note:</strong> ${e.note}</div>`:''}
+        <div class="important-note"><strong>💡 Prevention:</strong> ${generatePreventionTip(e.title)}</div>
+    `;
+    modal.classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+}
+
+// ===================== EMERGENCY BUTTON =====================
+function showEmergencyNumbers() {
+    closeChat();
+    const modal = document.getElementById('modal');
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `
+        <h2>📞 Emergency Contact Numbers</h2>
+        <div class="emergency-numbers">
+            <div class="number-grid">
+                <div class="number-card"><h3>General Emergency</h3><p>112</p></div>
+                <div class="number-card"><h3>Ambulance</h3><p>102 / 108</p></div>
+                <div class="number-card"><h3>Police</h3><p>100</p></div>
+                <div class="number-card"><h3>Fire</h3><p>101</p></div>
+                <div class="number-card"><h3>Poison Control</h3><p>1800-116-777</p></div>
+                <div class="number-card"><h3>Women Helpline</h3><p>1091</p></div>
+                <div class="number-card"><h3>Child Helpline</h3><p>1098</p></div>
+            </div>
+            <div class="important-note" style="margin-top:20px;">
+                <strong>Tip:</strong> Stay calm, provide location clearly, follow dispatcher’s instructions.
+            </div>
+        </div>`;
+    modal.classList.add('active');
+}
+
+// ===================== CHATBOT CORE =====================
+let lastTopic = null;
+
+function toggleChat() {
+    const chat = document.getElementById('chatWidget');
+    const modal = document.getElementById('modal');
+    modal.classList.remove('active');
+    chat.classList.toggle('active');
+    if (chat.classList.contains('active')) {
+        document.getElementById('chatInput').focus();
+        addChatMessage("👋 Hi! I'm your First Aid Assistant. Ask me about burns, CPR, fractures, choking, or any health situation.", 'bot');
+    }
+}
+function closeChat() {
+    const chat = document.getElementById('chatWidget');
+    if (chat) chat.classList.remove('active');
+}
+function handleChatKeypress(e){ if(e.key==='Enter') sendMessage(); }
+function askQuestion(q){ document.getElementById('chatInput').value=q; sendMessage(); }
+
+function sendMessage() {
+    const input=document.getElementById('chatInput');
+    const msg=input.value.trim();
+    if(!msg) return;
+    addChatMessage(msg,'user');
+    input.value='';
+    addTypingIndicator();
+    setTimeout(()=>{
+        const r=generateResponse(msg);
+        removeTypingIndicator();
+        addChatMessage(r,'bot');
+    },700);
+}
+function addChatMessage(text,sender){
+    const c=document.getElementById('chatMessages');
+    const m=document.createElement('div');
+    m.className=`chat-message ${sender}`;
+    m.textContent=text;
+    c.appendChild(m);
+    c.scrollTop=c.scrollHeight;
+}
+function addTypingIndicator(){
+    const c=document.getElementById('chatMessages');
+    const i=document.createElement('div');
+    i.className='chat-message bot typing';
+    i.textContent='🤖 Typing...';
+    c.appendChild(i);
+    c.scrollTop=c.scrollHeight;
+}
+function removeTypingIndicator(){
+    const t=document.querySelector('.chat-message.typing');
+    if(t) t.remove();
+}
+
+// ===================== RESPONSE GENERATOR =====================
+function generateResponse(input){
+    const q=input.toLowerCase();
+    lastTopic=q;
+
+    // Try direct match
+    const match=emergencies.find(e=>{
+        return q.includes(e.title.toLowerCase()) || 
+               q.includes(e.category.toLowerCase()) || 
+               q.split(' ').some(w=>e.title.toLowerCase().includes(w));
+    });
+    if(match){
+        return formatEmergency(match);
+    }
+
+    // Context continuation
+    if(q.includes('what if') && lastTopic){
+        return "If the situation changes (like a child or unconscious person), stay calm, ensure safety, and call emergency help immediately. Would you like me to explain step-by-step for that case?";
+    }
+
+    // General queries
+    if(q.includes('medicine') || q.includes('tablet'))
+        return "💊 For minor pain use Paracetamol or Ibuprofen (if not allergic). Avoid self-medication for serious injuries — always consult a doctor.";
+    if(q.includes('prevent') || q.includes('avoid'))
+        return "✅ Prevention Tips:\n• Keep first aid kit ready\n• Use seat belts & helmets\n• Stay hydrated\n• Learn CPR & emergency contacts.";
+    if(q.includes('hello') || q.includes('hi') || q.includes('hey'))
+        return "👋 Hello there! Ask me anything about first aid — burns, bleeding, CPR, fractures, etc.";
+    if(q.includes('thank'))
+        return "😊 You're welcome! Stay safe and prepared for emergencies.";
+
+    // Random helpful tip
+    const tips=[
+        "💡 Tip: Burns — cool with water for 20 minutes, never use ice.",
+        "💡 Tip: Save emergency numbers like 112 and 108 in your phone.",
+        "💡 Tip: Learn basic CPR — it can save a life!",
+        "💡 Tip: Wash hands before treating any wound."
+    ];
+    return tips[Math.floor(Math.random()*tips.length)];
+}
+
+function formatEmergency(e){
+    let txt=`${e.icon} ${e.title}\n\n${e.description}\n\n🩺 Steps:\n`;
+    e.steps.forEach((s,i)=>txt+=`${i+1}. ${s}\n`);
+    if(e.warning) txt+=`\n⚠️ Warning: ${e.warning}`;
+    if(e.note) txt+=`\n📝 Note: ${e.note}`;
+    txt+=`\n💡 Prevention: ${generatePreventionTip(e.title)}`;
+    txt+=`\n📞 When to Call for Help: If condition worsens or victim becomes unconscious.`;
+    return txt;
+}
+
+// ===================== DYNAMIC PREVENTION TIPS =====================
+function generatePreventionTip(topic){
+    const t=topic.toLowerCase();
+    if(t.includes('burn')) return "Keep hot objects & liquids away from children, use protective gloves, avoid direct flame exposure.";
+    if(t.includes('bleed')||t.includes('cut')) return "Use gloves when handling sharp tools and keep knives safely stored.";
+    if(t.includes('fracture')||t.includes('bone')) return "Use safety gear during sports, avoid running on slippery surfaces.";
+    if(t.includes('poison')) return "Keep medicines, cleaning agents, and chemicals out of children’s reach.";
+    if(t.includes('chok')) return "Chew food well, keep small toys away from children.";
+    if(t.includes('drown')) return "Supervise children near water and learn rescue breathing.";
+    if(t.includes('frost')||t.includes('cold')) return "Dress in layers, keep extremities covered, avoid wet clothes.";
+    if(t.includes('heat')||t.includes('stroke')) return "Stay hydrated, avoid heavy activity in extreme heat.";
+    return "Practice general safety, hygiene, and awareness in all environments.";
+}
+
+// ===================== CLOSE ON ESC & CLICK OUTSIDE =====================
+window.onclick=e=>{
+    const modal=document.getElementById('modal');
+    if(e.target===modal) closeModal();
+};
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ closeModal(); closeChat(); }
+});
+
+    </script>
+
+    <!-- Chatbot Widget -->
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+        <h3>🤖 First Aid Assistant</h3>
+        <button class="chat-close" onclick="toggleChat()">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="chat-message bot">
+            Hello! I'm your First Aid Assistant. I can help you with emergency procedures, symptoms, and first aid guidance. What would you like to know?
+        </div>
+        <div class="quick-questions">
+            <div class="quick-question" onclick="askQuestion('How to perform CPR?')">CPR steps</div>
+            <div class="quick-question" onclick="askQuestion('What to do for burns?')">Burns treatment</div>
+            <div class="quick-question" onclick="askQuestion('Heart attack signs')">Heart attack</div>
+            <div class="quick-question" onclick="askQuestion('Choking emergency')">Choking help</div>
+        </div>
+    </div>
+    <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask about first aid..." onkeypress="handleChatKeypress(event)">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
